@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "leadTime": {
+      "value": 4.2,
+      "unit": "days",
+      "trend": "+0.8",
+      "trendDirection": "up",
+      "status": "warning",
+      "description": "Average time from first commit to production deployment"
+    },
+    "cycleTime": {
+      "value": 1.9,
+      "unit": "days",
+      "trend": "-0.3",
+      "trendDirection": "down",
+      "status": "good",
+      "description": "Average time from work started to PR merged"
+    },
+    "bugRate": {
+      "value": 12,
+      "unit": "%",
+      "trend": "+2",
+      "trendDirection": "up",
+      "status": "danger",
+      "description": "Percentage of deployments that introduced a bug"
+    },
+    "deploymentFrequency": {
+      "value": 3.1,
+      "unit": "per week",
+      "trend": "+0.4",
+      "trendDirection": "up",
+      "status": "good",
+      "description": "How often code is successfully deployed to production"
+    },
+    "prThroughput": {
+      "value": 18,
+      "unit": "PRs merged",
+      "trend": "+3",
+      "trendDirection": "up",
+      "status": "good",
+      "description": "Total pull requests merged in the last sprint"
+    }
+  },
+  "history": {
+    "sprints": ["Sprint 5", "Sprint 6", "Sprint 7", "Sprint 8", "Sprint 9", "Sprint 10", "Sprint 11", "Sprint 12"],
+    "leadTime":            [3.1, 3.4, 3.8, 3.5, 4.0, 3.9, 3.4, 4.2],
+    "cycleTime":           [2.2, 2.1, 2.5, 2.0, 2.3, 2.1, 2.2, 1.9],
+    "bugRate":             [8,   7,   9,   10,  9,   11,  10,  12 ],
+    "deploymentFrequency": [2.5, 2.7, 2.8, 2.6, 3.0, 2.9, 2.7, 3.1],
+    "prThroughput":        [12,  13,  15,  14,  16,  15,  15,  18 ]
+  },
+  "insights": {
+    "summary": "Your lead time increased by 0.8 days this sprint, likely due to review bottlenecks. Cycle time is improving — code is being written faster, but it waits longer in review queues. The bug rate at 12% suggests test coverage gaps in recent PRs.",
+    "bottlenecks": [
+      "PRs are staying open for review longer than previous sprints",
+      "Bug rate has been climbing steadily over 3 sprints",
+      "Deployment frequency is healthy but could be more consistent"
+    ],
+    "recommendations": [
+      {
+        "priority": "high",
+        "action": "Break large PRs into smaller, focused changes (under 400 lines)",
+        "impact": "Reduces review time and lowers bug introduction risk"
+      },
+      {
+        "priority": "high",
+        "action": "Assign reviewers at PR creation time, not after review requests",
+        "impact": "Cuts wait time in review queue by up to 30%"
+      },
+      {
+        "priority": "medium",
+        "action": "Add unit tests for modules with repeated bug reports",
+        "impact": "Brings bug rate back to target of under 8%"
+      },
+      {
+        "priority": "medium",
+        "action": "Standardise deployment pipeline with automated staging checks",
+        "impact": "Makes deployment frequency more predictable"
+      },
+      {
+        "priority": "low",
+        "action": "Run weekly async PR review sessions across the team",
+        "impact": "Improves code quality and spreads knowledge sharing"
+      }
+    ]
+  }
+}
